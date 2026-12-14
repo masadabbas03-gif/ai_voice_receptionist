@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Summit Air, Plumbing &amp; Electric — Riley AI Receptionist Console</title>
+<meta name="description" content="Operator console for Riley, the AI receptionist answering inbound calls for Summit Air, Plumbing &amp; Electric (sample company, demo data).">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </div>
+    <div>
+      <h1>Summit Air, Plumbing &amp; Electric</h1>
+      <p class="sub">Phoenix &middot; <strong>Riley</strong>, AI receptionist &middot; Operator Console
+        <span class="sample-tag">Sample company &mdash; demo data</span></p>
+    </div>
+  </div>
+  <div class="topbar-side">
+    <span class="pilot-badge">$299 &middot; 14-day pilot</span>
+    <p class="disclosure">Riley is an <strong>AI assistant</strong> answering <strong>inbound calls only</strong>.
+      She discloses that she is AI and that the call is recorded. Every call is reviewed by a human.</p>
+  </div>
+</header>
+
+<div class="hook-strip" role="note">
+  <span class="hook-dot" aria-hidden="true"></span>
+  <p><strong>A missed call at 9&nbsp;PM is a lost $500 job.</strong>
+     Riley answers after hours, books the job, and flags the emergencies &mdash; below is a clearly labelled sample night of calls.</p>
+</div>
+
+<section aria-label="Call totals">
+  <div id="stats" class="stats"><p class="hint">Loading call totals&hellip;</p></div>
+</section>
+
+<main>
+  <section class="panel list-panel" aria-label="Call queue">
+    <div class="panel-head">
+      <div>
+        <h2>Call queue</h2>
+        <p class="hint">Sample night shown first &mdash; real phone calls appear here as they come in.</p>
+      </div>
+      <span class="live-dot" title="Console refreshes after each action"><span aria-hidden="true"></span>Live console</span>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter calls">
+      <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
+      <button type="button" data-filter="urgent" aria-pressed="false">Urgent</button>
+      <button type="button" data-filter="booked" aria-pressed="false">Booked</button>
+      <button type="button" data-filter="needs_review" aria-pressed="false">Needs review</button>
+    </div>
+    <ul id="call-list"><li class="empty">Loading calls&hellip;</li></ul>
+    <p class="queue-foot hint">Badges: <span class="badge urgent">URGENT</span> needs a human fast &middot;
+      <span class="badge sample">SAMPLE</span> demo data &middot;
+      <span class="badge phone">PHONE</span> real inbound call &middot;
+      <span class="badge test">TEST</span> simulator</p>
+  </section>
+
+  <div class="right-col">
+    <section class="panel test-panel" aria-label="Test call simulator">
+      <div class="panel-head">
+        <div>
+          <h2>Test call simulator</h2>
+          <p class="hint test-note"><strong>Test mode only</strong> &mdash; customers reach Riley by calling the business number.
+             Use this panel to try Riley by text or voice before a real number goes live.</p>
+        </div>
+        <button type="button" id="start-call" class="btn-primary">Start test call</button>
+      </div>
+
+      <div id="voice-test-slot"></div>
+
+      <p class="hint">Or type as the caller. Riley (AI) will collect name, phone,
+         service, problem, address and a booking window.</p>
+      <div id="chat" class="chat" aria-live="polite" aria-label="Test call conversation">
+        <p class="hint chat-empty">No test call yet &mdash; press &ldquo;Start test call&rdquo; and Riley will greet you
+           exactly as she greets a phone caller, including the AI + recording disclosure.</p>
+      </div>
+      <div class="chat-input">
+        <label class="visually-hidden" for="chat-text">Type the caller&rsquo;s reply</label>
+        <input id="chat-text" type="text" placeholder="Type the caller's reply&hellip;"
+               disabled autocomplete="off">
+        <button type="button" id="send" disabled>Send</button>
+      </div>
+    </section>
+
+    <section class="panel detail-panel" aria-label="Call inspector">
+      <div id="detail">
+        <div class="empty-state">
+          <h2>Call inspector</h2>
+          <p class="hint">Select a call in the queue to see the customer, booking,
+             urgency reasons, AI summary, next action and full transcript.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Riley answers inbound calls only and always discloses she is AI and that the call is recorded.
+     Sample company &mdash; demo data is labelled <span class="badge sample">SAMPLE</span>;
+     estimated value uses a sample average job of $485 and is not real revenue.
+     Pilot framing: $299 for a 14-day pilot.</p>
+</footer>
+
+<script src="/static/app.js"></script>
+<script src="/static/voice.js" defer></script>
+</body>
+</html>

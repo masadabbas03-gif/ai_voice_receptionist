@@ -1,0 +1,11 @@
+# Free / open-source only. Pydantic is pulled in by FastAPI.
+fastapi>=0.110
+# [standard] pulls in websockets + httptools: required for the Twilio
+# Media Streams WebSocket (/twilio/media-stream).
+uvicorn[standard]>=0.29
+# Groq Whisper STT requests + FastAPI TestClient (tests).
+httpx>=0.27
+# Free TTS (no API key). Needs ffmpeg on PATH to convert its MP3 output
+# to phone audio; without ffmpeg, TTS degrades honestly (see speech.py).
+# Alternative: Piper CLI + voice model, installed separately (not pip).
+edge-tts>=6.1
